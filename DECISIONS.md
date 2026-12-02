@@ -62,3 +62,6 @@ Not adopted: his read-routing to a cheaper model (no measured saving, and it sen
 
 ### 17 · `research` replaces `primary-source-research`
 Pocock's `research` (background agent, findings written to a Markdown file) and Simon's `primary-source-research` (inline) had overlapping model-invoked triggers, so either could fire. Kept `research`.
+
+### 17 · `obsidian-projects` skill points at the vault's `CLAUDE.md` instead of copying it
+The vault's `CLAUDE.md` owns the layout, frontmatter keys and status values. The skill only finds the vault (Obsidian's own `obsidian.json`, picking the vault that contains `Projects.base`), loads that file, and lists clients and projects with `projects.py`. That keeps the conventions in one place and keeps the vault path, client names and employer out of this public repo. Model-invoked because sessions started outside the vault have to reach it on their own. macOS only, because of where Obsidian keeps `obsidian.json`.
