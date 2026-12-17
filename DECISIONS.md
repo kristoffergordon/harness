@@ -65,3 +65,9 @@ Pocock's `research` (background agent, findings written to a Markdown file) and 
 
 ### 17 · `obsidian-projects` skill points at the vault's `CLAUDE.md` instead of copying it
 The vault's `CLAUDE.md` owns the layout, frontmatter keys and status values. The skill only finds the vault (Obsidian's own `obsidian.json`, picking the vault that contains `Projects.base`), loads that file, and lists clients and projects with `projects.py`. That keeps the conventions in one place and keeps the vault path, client names and employer out of this public repo. Model-invoked because sessions started outside the vault have to reach it on their own. macOS only, because of where Obsidian keeps `obsidian.json`.
+
+### 18 · `power-of-ten` applies the rules' intent, and fixes what the user picks
+Literal rules were rejected: on four local Python repos, "two assertions per function" alone meant about 212 violations across 106 functions. A finding needs a concrete failure scenario instead. Python only; no C compliance mode. No custom scanner, because Ruff covers the mechanical part. Unlike `over-engineering-audit` it goes on to fix, after the user has chosen, because a report alone makes nothing safer. Revisit if the top findings are not worth fixing in practice.
+
+### 19 · `power-of-ten` files findings as Backlog.md tasks, inside the same skill
+Not a separate `to-backlog` skill: the findings live in the audit's conversation, and nothing else needs it yet. Extract it if a second audit skill wants the same output. `to-issues` was not reused because it expects an issue tracker, slices features and leaves out file paths. Partly reverses #8, which left out Backlog.md workflows: it is now in use in a local project. `ralph/` still reads `issues/*.md` and does not pick these tasks up.
