@@ -1,6 +1,6 @@
 ---
 name: power-of-ten
-description: Audit a Python codebase against Holzmann's Power of Ten safety rules, rank the failures that matter, then fix the ones you pick.
+description: Audit a Python codebase against Holzmann's Power of Ten safety rules, rank the failures that matter, then fix the ones you pick or file them as Backlog.md tasks.
 argument-hint: "[path or area]"
 disable-model-invocation: true
 ---
@@ -52,11 +52,11 @@ In chat, in this order:
 
 If more than 10 survive, give the count of the rest. If none survive, say so and give the scorecard.
 
-End by asking which findings to fix. Phase 2 starts when the user has chosen.
+End by asking which findings to fix now and which to file as tasks for another agent. Phase 2 starts when the user has chosen.
 
-## Phase 2: Fix
+## Phase 2: Fix or file
 
-Take the chosen findings one at a time, in ranked order:
+To file findings as tasks, follow [`TASKS.md`](TASKS.md). To fix them now, take the chosen findings one at a time, in ranked order:
 
 1. **Red:** write a test that fails because of the failure scenario. Where the path has no tests, add only what this behaviour needs.
 2. **Green:** make the smallest fix, with the behaviour stated in the finding. If the code forces a different choice, ask.
