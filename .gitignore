@@ -3,3 +3,4 @@
 local/
 dist/
 __pycache__/
+.DS_Store
