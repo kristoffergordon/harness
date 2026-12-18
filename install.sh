@@ -10,6 +10,7 @@
 #   skills/<name>      -> ~/.claude/skills/<name>
 #   local/skills/<name>-> ~/.claude/skills/<name>   (gitignored; client/employer-internal)
 #   hooks/*.{sh,py}    -> ~/.claude/hooks/
+#   dangling links into this repo (deleted skills/hooks) are removed
 #   and merges the hook entries and secret-path deny rules into ~/.claude/settings.json (everything else in it is kept;
 #   the original is backed up first). Needs python3.
 #
@@ -23,7 +24,7 @@ for arg in "$@"; do
   case "$arg" in
     --force) FORCE=1 ;;
     --dry-run) DRY=1 ;;
-    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -69,6 +70,14 @@ done
 
 for f in "$REPO"/hooks/*.sh "$REPO"/hooks/*.py; do
   [[ -f "$f" ]] && link "$f" "$CLAUDE_DIR/hooks/$(basename "$f")"
+done
+
+# Prune dangling links that point into this repo (skills or hooks deleted here).
+for dest in "$CLAUDE_DIR"/skills/* "$CLAUDE_DIR"/hooks/*; do
+  [[ -L "$dest" && ! -e "$dest" ]] || continue
+  case "$(readlink "$dest")" in
+    "$REPO"/*) run rm "$dest"; if [[ $DRY -eq 1 ]]; then echo "would prune $dest"; else echo "pruned   $dest"; fi ;;
+  esac
 done
 
 # Hook commands refer to $HOME when ~/.claude is in its default place, so settings.json stays portable.
